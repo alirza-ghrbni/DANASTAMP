@@ -6,6 +6,10 @@ DANASTAMP contains 240 original RGB photographs of intersections between blue or
 
 Download the complete dataset from [GitHub Releases](https://github.com/alirza-ghrbni/DANASTAMP/releases).
 
+## Dataset creators
+
+[Alireza Ghorbani Koundoghdi](https://github.com/alirza-ghrbni) and [Davood Keykhosravi](https://github.com/davoodsig) jointly created DANASTAMP.
+
 ## Labels and fixed splits
 
 | Order | Meaning | Pen color | Train | Validation | Internal test | Holdout | Total |
