@@ -8,7 +8,7 @@ Download the complete dataset from [GitHub Releases](https://github.com/alirza-g
 
 ## Dataset creators
 
-[Alireza Ghorbani Koundoghdi](https://github.com/alirza-ghrbni) and [Davood Keykhosravi](https://github.com/davoodsig) jointly created DANASTAMP.
+[Alireza Ghorbani Koundoghdi](https://github.com/alirza-ghrbni), [Davood Keykhosravi](https://github.com/davoodsig), and Seyed Nadi Mohamed Khosroshahi jointly created DANASTAMP.
 
 ## Labels and fixed splits
 
