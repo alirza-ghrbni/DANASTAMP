@@ -19,7 +19,7 @@ At a crossing, the first mark applied is the bottom layer and the second is the 
 | `photos/pen_bottom_stamp_top/` | Pen stroke | Stamp impression |
 | `photos/stamp_bottom_pen_top/` | Stamp impression | Pen stroke |
 
-Within each folder, `black/` and `blue/` identify the pen color. In `labels.csv`, `bottom_layer` and `top_layer` give the same information for each individual photograph. Folder and CSV labels are intended for inspection and scoring. The blind inference workflow reads the anonymous images in `kaggle/Test24.zip`.
+Within each folder, `black/` and `blue/` identify the pen color. In `labels.csv`, `bottom_layer` and `top_layer` give the same information for each individual photograph. Folder and CSV labels are intended for inspection and scoring. The anonymous holdout images are in `kaggle/Test24.zip`.
 
 ## Labels and fixed splits
 
@@ -35,29 +35,12 @@ Within each folder, `black/` and `blue/` identify the pen color. In `labels.csv`
 
 - `photos/` contains 240 original JPEGs (3840 × 2160 pixels). The numeric filenames were assigned in shuffled order for this release. The image bytes match the acquisition files.
 - `labels.csv` contains one row per original photo. Use `file` to open the image, `order` as the target, and `pen_color` for subgroup analysis. The `split` values are `train`, `valid`, `test`, and `holdout`.
-- `source_id` links a photo to the prepared experiment. `visual_group` identifies known related photos. `blind_id` links the 24 holdout photos to their anonymous test IDs. `sha256` is the digest of the original JPEG bytes. Identifiers and filenames are for joining records. The classifier takes image pixels as input.
+- `source_id` links a photo to the prepared experiment. `visual_group` identifies known related photos. `blind_id` links the 24 holdout photos to their anonymous test IDs. `sha256` is the digest of the original JPEG bytes. Identifiers and filenames are for joining records.
 - `kaggle/Data.zip` contains prepared intersection crops from the 216 development photos and their manifests. Each crop is resized to 100 × 100 RGB pixels. The training split includes rotated and noise-augmented variants. Validation and internal test use base crops.
 - `kaggle/Test24.zip` packages the same 24 holdout photographs under anonymous IDs with a separate answer key. The Kaggle archives are alternative representations of the photos already listed in the table.
-- `kaggle/Model.ipynb` runs the accompanying DINOv3 ConvNeXt Tiny triplet model. Attach the two inner ZIPs as Kaggle inputs, import the notebook, enable Internet, and give the notebook access to an `HF_TOKEN` with read access to the gated backbone. The notebook selects the checkpoint on validation macro-F1 and writes photo-level predictions before reading the holdout answer key.
-
-## Reading the originals
-
-After extracting the release, run the following from the directory containing this README.
-
-```python
-import csv
-from PIL import Image
-
-with open("labels.csv", newline="", encoding="utf-8") as stream:
-    records = list(csv.DictReader(stream))
-
-sample = next(row for row in records if row["split"] == "train")
-with Image.open(sample["file"]) as image:
-    print(image.size, sample["order"], sample["pen_color"])
-```
 
 ## Evaluation scope
 
 For reproducibility, keep all crops and augmented variants of each photograph in its assigned partition. Known visual groups are disjoint across partitions. Physical sheet identifiers are incomplete, so independence across all physical sheets has not been verified. The crop coordinates in the development manifest were proposed by the automated intersection detector.
 
-The 24-photo holdout came from the same collection. Its results were inspected before a subsequent model revision and the set was evaluated again. Report this history when describing results from the accompanying experiment. A fresh collection of sheets is needed for an independent evaluation of the revised method.
+The 24-photo holdout came from the same collection. Its results were inspected before a subsequent model revision and the set was evaluated again. Report this history when describing results from that experiment. A fresh collection of sheets is needed for an independent evaluation of the revised method.
