@@ -6,6 +6,8 @@ DANASTAMP contains 240 original RGB photographs of intersections between blue or
 
 Download the [dataset (ZIP)](https://github.com/alirza-ghrbni/DANASTAMP/releases/download/v1.1.0/DANASTAMP-Labeled.zip) from the [v1.1.0 release](https://github.com/alirza-ghrbni/DANASTAMP/releases/tag/v1.1.0). Photo paths in `labels.csv` are relative to the extracted archive.
 
+Under **Assets**, `DANASTAMP-Labeled.zip` contains the photographs and annotations. GitHub also lists `Source code (zip)` and `Source code (tar.gz)` for the tagged repository files. In v1.1.0 those archives contain only `README.md` and `labels.csv`. Both dataset downloads contain data and documentation only.
+
 ## Dataset creators
 
 [Alireza Ghorbani Koundoghdi](https://github.com/alirza-ghrbni), [Davood Keykhosravi](https://github.com/davoodsig), and Seyed Nadi Mohamed Khosroshahi jointly created DANASTAMP.
