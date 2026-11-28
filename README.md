@@ -4,11 +4,22 @@
 
 DANASTAMP contains 240 original RGB photographs of intersections between blue or black pen strokes and stamp impressions. Each photograph has one known deposition order. The task is to predict which mark was applied first from the image. The unit of evaluation is one original photograph, including when several intersections are extracted from it.
 
-Download the complete dataset from [GitHub Releases](https://github.com/alirza-ghrbni/DANASTAMP/releases).
+Download the [labeled dataset (ZIP)](https://github.com/alirza-ghrbni/DANASTAMP/releases/download/v1.1.0/DANASTAMP-Labeled.zip) from the [v1.1.0 release](https://github.com/alirza-ghrbni/DANASTAMP/releases/tag/v1.1.0). Photo paths in `labels.csv` are relative to the extracted archive.
 
 ## Dataset creators
 
 [Alireza Ghorbani Koundoghdi](https://github.com/alirza-ghrbni), [Davood Keykhosravi](https://github.com/davoodsig), and Seyed Nadi Mohamed Khosroshahi jointly created DANASTAMP.
+
+## Reading the layer labels
+
+The first mark applied is the bottom layer at the crossing. The second mark applied is the top layer. These labels record the known application order.
+
+| Photo folder | Bottom layer (first) | Top layer (second) |
+|---|---|---|
+| `photos/pen_bottom_stamp_top/` | Pen stroke | Stamp impression |
+| `photos/stamp_bottom_pen_top/` | Stamp impression | Pen stroke |
+
+Within each folder, `black/` and `blue/` identify the pen color. In `labels.csv`, `bottom_layer` and `top_layer` give the same information for each individual photograph. Folder and CSV labels are intended for inspection and scoring. The blind inference workflow reads the anonymous images in `kaggle/Test24.zip`.
 
 ## Labels and fixed splits
 
