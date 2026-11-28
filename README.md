@@ -2,9 +2,9 @@
 
 **A Dataset for Determining the Chronological Order of Intersecting Pen Strokes and Stamp Impressions**
 
-DANASTAMP contains 240 original RGB photographs of intersections between blue or black pen strokes and stamp impressions. Each photograph has one known deposition order. The task is to predict which mark was applied first from the image. The unit of evaluation is one original photograph, including when several intersections are extracted from it.
+DANASTAMP contains 240 original RGB photographs of intersections between blue or black pen strokes and stamp impressions. The first release (v1.0.0) included a ground-truth deposition-order label for every photograph in the `order` column of `labels.csv`: `pen_first` (98 photographs) or `stamp_first` (142 photographs). The task is to predict which mark was applied first from the image. The unit of evaluation is one original photograph, including when several intersections are extracted from it.
 
-Download the [labeled dataset (ZIP)](https://github.com/alirza-ghrbni/DANASTAMP/releases/download/v1.1.0/DANASTAMP-Labeled.zip) from the [v1.1.0 release](https://github.com/alirza-ghrbni/DANASTAMP/releases/tag/v1.1.0). Photo paths in `labels.csv` are relative to the extracted archive.
+Download the [dataset (ZIP)](https://github.com/alirza-ghrbni/DANASTAMP/releases/download/v1.1.0/DANASTAMP-Labeled.zip) from the [v1.1.0 release](https://github.com/alirza-ghrbni/DANASTAMP/releases/tag/v1.1.0). Photo paths in `labels.csv` are relative to the extracted archive.
 
 ## Dataset creators
 
@@ -12,7 +12,7 @@ Download the [labeled dataset (ZIP)](https://github.com/alirza-ghrbni/DANASTAMP/
 
 ## Reading the layer labels
 
-The first mark applied is the bottom layer at the crossing. The second mark applied is the top layer. These labels record the known application order.
+At a crossing, the first mark applied is the bottom layer and the second is the top layer. In v1.1.0, the photo folders and the `bottom_layer` and `top_layer` columns express the same order labels supplied in v1.0.0. Both versions contain the same 240 photographs with the same order label for each image.
 
 | Photo folder | Bottom layer (first) | Top layer (second) |
 |---|---|---|
